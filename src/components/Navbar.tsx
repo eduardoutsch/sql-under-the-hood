@@ -113,7 +113,7 @@ export function Navbar({
         </div>
       </div>
 
-      <div className={`${containerWidth} mx-auto flex items-center gap-1.5 sm:gap-2 overflow-x-auto pt-1 pb-2.5 no-scrollbar`}>
+      <div className={`${containerWidth} mx-auto flex sm:flex-wrap items-center gap-1.5 overflow-x-auto sm:overflow-visible pt-1 pb-2.5 no-scrollbar`}>
         {t.modules.map((mod, idx) => {
           const active = idx === activeModule;
           const Icon = MODULE_ICONS[idx];
@@ -121,13 +121,13 @@ export function Navbar({
             <button
               key={mod.id}
               onClick={() => onSelectModule(idx)}
-              className={`flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-md text-xs font-mono whitespace-nowrap border-2 transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[11px] font-mono tracking-tight whitespace-nowrap shrink-0 border-2 transition-all cursor-pointer ${
                 active
                   ? 'bg-[#D94E28] text-[#FFFDF8] border-stone-900 font-bold shadow-[2px_2px_0px_#1c1917]'
                   : 'bg-[#FFFDF8] text-stone-700 border-stone-900/30 hover:border-stone-900 hover:text-stone-900'
               }`}
             >
-              <Icon className="w-3.5 h-3.5" />
+              <Icon className="w-3.5 h-3.5 shrink-0" />
               {mod.short}
             </button>
           );
